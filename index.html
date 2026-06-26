@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1d1b" />
+  <title>Panini Mundial 2026 Tracker</title>
+  <style>
+    :root{
+      --bg:#071413; --panel:#102522; --panel2:#18342f; --text:#f6f1df; --muted:#b7c7bc;
+      --green:#b9d93a; --orange:#ef5a24; --blue:#344bb2; --red:#bb1525; --cyan:#61c7c5;
+      --ok:#8bdc65; --miss:#4d5b56; --rep:#ffd45a; --line:rgba(255,255,255,.12);
+      --shadow:0 20px 50px rgba(0,0,0,.35); --radius:22px;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at top left,#22453f 0,#071413 45%,#050909 100%);color:var(--text);}
+    .app{max-width:1180px;margin:0 auto;padding:18px 14px 100px}.hero{display:grid;gap:14px;padding:18px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(239,90,36,.18),rgba(52,75,178,.16),rgba(185,217,58,.14));box-shadow:var(--shadow)}
+    h1{margin:0;font-size:clamp(28px,7vw,58px);line-height:.9;letter-spacing:-1px}.subtitle{color:var(--muted);font-size:15px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{border:1px solid var(--line);background:rgba(255,255,255,.08);padding:8px 12px;border-radius:999px;font-weight:800;font-size:12px;white-space:nowrap}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.stat{background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:18px;padding:14px}.stat b{display:block;font-size:28px}.stat span{color:var(--muted);font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.7px}
+    .tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:12px 0;background:linear-gradient(#071413 70%,rgba(7,20,19,0));overflow:auto}.tab{border:1px solid var(--line);background:#102522;color:var(--text);border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;white-space:nowrap}.tab.active{background:var(--green);color:#13210d;border-color:transparent}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.btn{border:0;border-radius:14px;padding:11px 13px;font-weight:900;cursor:pointer;background:var(--cyan);color:#05201e}.btn.secondary{background:#223b36;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#6b1b23;color:#fff}.file{display:none}
+    .view{display:none}.view.active{display:block}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.group{border:1px solid var(--line);border-radius:var(--radius);background:rgba(16,37,34,.88);overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.22)}.groupHead{padding:13px 15px;font-size:22px;font-weight:1000;display:flex;justify-content:space-between;align-items:center}.teams{padding:10px;display:grid;gap:9px}.team{display:flex;align-items:center;gap:10px;padding:11px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);cursor:pointer}.team:hover{background:rgba(255,255,255,.1)}.code{min-width:46px;font-weight:1000;font-size:18px}.name{flex:1}.progress{height:9px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));width:0}.small{color:var(--muted);font-size:12px;font-weight:800}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.sticker{border:1px solid var(--line);border-radius:18px;min-height:102px;padding:10px;background:#122722;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.sticker:before{content:"26";position:absolute;right:-9px;top:-16px;font-size:70px;font-weight:1000;color:rgba(255,255,255,.06)}.sticker.LETE{background:linear-gradient(160deg,rgba(139,220,101,.28),#122722)}.sticker.REPE{background:linear-gradient(160deg,rgba(255,212,90,.36),#122722)}.sticker.NOLE{opacity:.72}.sid{font-size:22px;font-weight:1000;z-index:1}.state{font-size:12px;font-weight:1000;color:var(--muted);z-index:1}.actions{display:flex;gap:5px;z-index:1}.mini{flex:1;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--text);border-radius:10px;padding:8px 0;font-weight:1000;cursor:pointer}.mini.main{background:rgba(185,217,58,.9);color:#17210d}.mini.rep{background:rgba(255,212,90,.9);color:#241b00}.sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 12px}.sectionTitle h2{margin:0;font-size:28px}.back{font-size:14px}.search{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#102522;color:var(--text);font-size:16px;margin-bottom:14px}.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.listbox{background:rgba(16,37,34,.88);border:1px solid var(--line);border-radius:var(--radius);padding:15px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.08);font-weight:900;font-size:13px}.footerNav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,20,19,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 12px;display:flex;justify-content:center;gap:8px}.footerNav button{flex:1;max-width:180px}.toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:#f6f1df;color:#071413;border-radius:999px;padding:10px 14px;font-weight:900;display:none}.toast.show{display:block}
+    @media(min-width:700px){.stats{grid-template-columns:repeat(5,1fr)}.footerNav{display:none}.app{padding-bottom:40px}.hero{padding:26px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <div class="brand"><div><h1>World Cup<br>2026 Tracker</h1><div class="subtitle">Control de cromos Panini: NOLE · LETE · REPE</div></div><div class="pill">PWA · iPhone · iMac</div></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="tabs"><button class="tab active" data-view="equipos">Equipos</button><button class="tab" data-view="especiales">Especiales</button><button class="tab" data-view="intercambio">Intercambio</button><button class="tab" data-view="datos">Datos</button></div>
+
+    <section id="equipos" class="view active"><input id="search" class="search" placeholder="Buscar equipo o abreviatura: ESP, México, Ecuador..."/><div class="groups" id="groups"></div></section>
+    <section id="detalle" class="view"><div class="sectionTitle"><button class="btn secondary back" onclick="showView('equipos')">← Equipos</button><h2 id="detailTitle"></h2><span class="small" id="detailProgress"></span></div><div class="grid" id="stickers"></div></section>
+    <section id="especiales" class="view"><div class="sectionTitle"><h2>Especiales</h2><span class="small">FWC 00–19 · CC1–12</span></div><h3>FIFA World Cup</h3><div class="grid" id="fwcGrid"></div><h3>Coca-Cola</h3><div class="grid" id="ccGrid"></div></section>
+    <section id="intercambio" class="view"><div class="sectionTitle"><h2>Intercambio</h2><button class="btn secondary" onclick="copySwapList()">Copiar lista</button></div><div class="lists"><div class="listbox"><h3>Me faltan</h3><div class="chips" id="missingList"></div></div><div class="listbox"><h3>Tengo repetidos</h3><div class="chips" id="dupesList"></div></div></div></section>
+    <section id="datos" class="view"><div class="sectionTitle"><h2>Datos</h2></div><div class="toolbar"><button class="btn" onclick="exportData()">Exportar copia</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Importar copia</button><button class="btn danger" onclick="resetAll()">Resetear todo</button><input id="importFile" class="file" type="file" accept="application/json" /></div><p class="subtitle">Ahora guarda en este dispositivo. Para usar iMac + iPhone: exporta el JSON en uno e impórtalo en el otro. En una segunda versión podemos añadir sincronización automática.</p></section>
+  </div>
+  <div class="footerNav"><button class="tab active" data-view="equipos">Equipos</button><button class="tab" data-view="especiales">Especiales</button><button class="tab" data-view="intercambio">Cambio</button><button class="tab" data-view="datos">Datos</button></div><div class="toast" id="toast"></div>
+<script>
+const groupsData = {
+ A:[['MEX','México'],['RSA','South Africa'],['KOR','Korea Republic'],['CZE','Czechia']],
+ B:[['CAN','Canada'],['BIH','Bosnia-Herzegovina'],['QAT','Qatar'],['SUI','Switzerland']],
+ C:[['BRA','Brazil'],['MAR','Morocco'],['HAI','Haiti'],['SCO','Scotland']],
+ D:[['USA','USA'],['PAR','Paraguay'],['AUS','Australia'],['TUR','Türkiye']],
+ E:[['GER','Germany'],['CUW','Curaçao'],['CIV',"Côte d’Ivoire"],['ECU','Ecuador']],
+ F:[['NED','Netherlands'],['JPN','Japan'],['SWE','Sweden'],['TUN','Tunisia']],
+ G:[['BEL','Belgium'],['EGY','Egypt'],['IRN','IR Iran'],['NZL','New Zealand']],
+ H:[['ESP','Spain'],['CPV','Cabo Verde'],['KSA','Saudi Arabia'],['URU','Uruguay']],
+ I:[['FRA','France'],['SEN','Senegal'],['IRQ','Iraq'],['NOR','Norway']],
+ J:[['ARG','Argentina'],['ALG','Algeria'],['AUT','Austria'],['JOR','Jordan']],
+ K:[['POR','Portugal'],['COD','Congo DR'],['UZB','Uzbekistan'],['COL','Colombia']],
+ L:[['ENG','England'],['CRO','Croatia'],['GHA','Ghana'],['PAN','Panama']]
+};
+const colors=['#6fcf97','#e64c3c','#cddd3f','#334bb2','#ef5a24','#0d6b5d','#8c78b8','#61c7c5','#3b267d','#ef8f98','#c4164a','#7c121d'];
+const STORAGE='panini_wc26_tracker_v1'; let data=load(); let currentTeam=null;
+function allIds(){let ids=[];Object.values(groupsData).flat().forEach(([c])=>{for(let i=1;i<=20;i++)ids.push(`${c} ${i}`)});ids.push('FWC 00');for(let i=1;i<=19;i++)ids.push(`FWC ${i}`);for(let i=1;i<=12;i++)ids.push(`CC${i}`);return ids}
+function load(){let saved=localStorage.getItem(STORAGE); if(saved) return JSON.parse(saved); let d={}; allIds().forEach(id=>d[id]={state:'NOLE',copies:0}); return d}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(data)); renderAll()}
+function ensure(id){ if(!data[id]) data[id]={state:'NOLE',copies:0}; return data[id]}
+function setOwned(id){let x=ensure(id); if(x.state==='NOLE'){x.state='LETE';x.copies=0}else{x.state='NOLE';x.copies=0} save()}
+function addRep(id){let x=ensure(id); x.copies=(x.copies||0)+1; x.state='REPE'; save()}
+function subRep(id){let x=ensure(id); x.copies=Math.max(0,(x.copies||0)-1); x.state=x.copies>0?'REPE':'LETE'; save()}
+function countTeam(code){let have=0, rep=0; for(let i=1;i<=20;i++){let x=ensure(`${code} ${i}`); if(x.state!=='NOLE')have++; rep+=x.copies||0} return {have,rep}}
+function renderStats(){let ids=allIds(), have=0, miss=0, reps=0; ids.forEach(id=>{let x=ensure(id); if(x.state==='NOLE')miss++; else have++; reps+=x.copies||0}); let pct=Math.round(have/ids.length*100); document.getElementById('stats').innerHTML=`<div class="stat"><b>${pct}%</b><span>Completado</span></div><div class="stat"><b>${have}</b><span>LETE</span></div><div class="stat"><b>${miss}</b><span>NOLE</span></div><div class="stat"><b>${reps}</b><span>REPE copias</span></div><div class="stat"><b>${ids.length}</b><span>Total cromos</span></div>`}
+function renderGroups(){let q=(document.getElementById('search').value||'').toLowerCase(); let html=''; Object.entries(groupsData).forEach(([g,teams],gi)=>{let rows=teams.filter(([c,n])=>(c+' '+n).toLowerCase().includes(q)); if(!rows.length)return; html+=`<div class="group"><div class="groupHead" style="background:${colors[gi]}"><span>Grupo ${g}</span><span>${rows.length}/4</span></div><div class="teams">`; rows.forEach(([c,n])=>{let ct=countTeam(c); html+=`<div class="team" onclick="openTeam('${c}','${n.replace(/'/g,"\\'")}')"><div class="code">${c}</div><div class="name"><b>${n}</b><div class="progress"><div class="bar" style="width:${ct.have/20*100}%"></div></div></div><div class="small">${ct.have}/20<br>R ${ct.rep}</div></div>`}); html+='</div></div>'}); document.getElementById('groups').innerHTML=html}
+function card(id){let x=ensure(id); return `<div class="sticker ${x.state}"><div class="sid">${id}</div><div class="state">${x.state}${x.copies?` · x${x.copies}`:''}</div><div class="actions"><button class="mini main" onclick="setOwned('${id}')">✓</button><button class="mini rep" onclick="addRep('${id}')">+</button><button class="mini" onclick="subRep('${id}')">−</button></div></div>`}
+function openTeam(c,n){currentTeam=c; document.getElementById('detailTitle').textContent=`${c} · ${n}`; renderDetail(); showView('detalle')}
+function renderDetail(){if(!currentTeam)return; let ct=countTeam(currentTeam); document.getElementById('detailProgress').textContent=`${ct.have}/20 · Repetidos ${ct.rep}`; let html=''; for(let i=1;i<=20;i++)html+=card(`${currentTeam} ${i}`); document.getElementById('stickers').innerHTML=html}
+function renderSpecials(){let f=card('FWC 00'); for(let i=1;i<=19;i++)f+=card(`FWC ${i}`); document.getElementById('fwcGrid').innerHTML=f; let c=''; for(let i=1;i<=12;i++)c+=card(`CC${i}`); document.getElementById('ccGrid').innerHTML=c}
+function renderSwap(){let m=[],d=[]; allIds().forEach(id=>{let x=ensure(id); if(x.state==='NOLE')m.push(id); if((x.copies||0)>0)d.push(`${id} x${x.copies}`)}); document.getElementById('missingList').innerHTML=m.map(x=>`<span class="chip">${x}</span>`).join('')||'<span class="small">Nada pendiente</span>'; document.getElementById('dupesList').innerHTML=d.map(x=>`<span class="chip">${x}</span>`).join('')||'<span class="small">Sin repetidos</span>'}
+function renderAll(){renderStats();renderGroups();renderSpecials();renderSwap();renderDetail()}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(v).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view))); document.getElementById('search').addEventListener('input',renderGroups);
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1700)}
+function exportData(){let blob=new Blob([JSON.stringify({version:1,date:new Date().toISOString(),data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='panini-mundial-2026-copia.json';a.click();toast('Copia exportada')}
+document.getElementById('importFile').addEventListener('change',async e=>{let file=e.target.files[0]; if(!file)return; let obj=JSON.parse(await file.text()); data=obj.data||obj; save(); toast('Copia importada')});
+function resetAll(){if(confirm('¿Seguro que quieres borrar todo el control?')){localStorage.removeItem(STORAGE);data=load();save();toast('Reiniciado')}}
+function copySwapList(){let missing=[],dupes=[];allIds().forEach(id=>{let x=ensure(id);if(x.state==='NOLE')missing.push(id);if((x.copies||0)>0)dupes.push(`${id} x${x.copies}`)});navigator.clipboard.writeText(`ME FALTAN:\n${missing.join(', ')}\n\nREPETIDOS:\n${dupes.join(', ')}`);toast('Lista copiada')}
+renderAll();
+</script>
+</body>
+</html>
